@@ -66,6 +66,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.AccessibilityDelegate;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.widget.TextView;
@@ -285,6 +286,19 @@ public class EmergencyDialer extends Activity implements View.OnClickListener,
         }
 
         setContentView(R.layout.emergency_dialer);
+
+        View dialer = findViewById(R.id.emergency_dialer);
+        final int bottomPadding = dialer.getPaddingBottom();
+
+        dialer.setOnApplyWindowInsetsListener((view, insets) -> {
+            int navigationBarHeight = insets.getInsets(
+                    WindowInsets.Type.navigationBars()).bottom;
+
+            view.setPadding(view.getPaddingLeft(), view.getPaddingTop(),
+                    view.getPaddingRight(), bottomPadding + navigationBarHeight);
+            return insets;
+        });
+        dialer.requestApplyInsets();
 
         mDigits = (ResizingTextEditText) findViewById(R.id.digits);
         mDigits.setKeyListener(DialerKeyListener.getInstance());
